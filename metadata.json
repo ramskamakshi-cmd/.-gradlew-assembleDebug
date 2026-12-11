@@ -1,0 +1,6 @@
+{
+  "name": "Lingua",
+  "description": "Instant translator that detects and converts any language into natural English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

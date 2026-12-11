@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all access unless explicitly permitted below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidTranslation(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.sourceText is string &&
+             data.sourceText.size() >= 1 &&
+             data.sourceText.size() <= 5000 &&
+             data.detectedLanguage is string &&
+             data.detectedLanguage.size() >= 1 &&
+             data.detectedLanguage.size() <= 100 &&
+             data.languageCode is string &&
+             data.languageCode.size() >= 1 &&
+             data.languageCode.size() <= 16 &&
+             data.englishTranslation is string &&
+             data.englishTranslation.size() >= 1 &&
+             data.englishTranslation.size() <= 8000 &&
+             data.pronunciationGuide is string &&
+             data.pronunciationGuide.size() <= 5000 &&
+             data.nuanceNote is string &&
+             data.nuanceNote.size() <= 2000 &&
+             data.alternativePhrasing is string &&
+             data.alternativePhrasing.size() <= 5000 &&
+             data.tone in ['Natural', 'Formal', 'Literal'] &&
+             data.imageTranslation is bool &&
+             data.saved is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/translations/{translationId} {
+      allow get: if isOwner(userId) && isValidId(translationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(translationId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'sourceText', 'detectedLanguage', 'languageCode',
+                         'englishTranslation', 'pronunciationGuide', 'nuanceNote',
+                         'alternativePhrasing', 'tone', 'imageTranslation', 'saved',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'sourceText', 'detectedLanguage', 'languageCode',
+                         'englishTranslation', 'pronunciationGuide', 'nuanceNote',
+                         'alternativePhrasing', 'tone', 'imageTranslation', 'saved',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTranslation(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(translationId) &&
+                       isValidTranslation(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['saved', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(translationId);
+    }
+  }
+}

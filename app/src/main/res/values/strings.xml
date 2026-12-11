@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">Lingua</string>
+    <string name="tagline_any_to_english">ANY LANGUAGE → ENGLISH</string>
+    <string name="nav_translate">Translate</string>
+    <string name="nav_history">Phrasebook</string>
+
+    <string name="tone_natural">Natural</string>
+    <string name="tone_formal">Formal</string>
+    <string name="tone_literal">Literal</string>
+
+    <string name="source_card_title">Auto-Detect Language</string>
+    <string name="source_input_hint">Type, paste, speak, or snap text in any language…</string>
+    <string name="action_translate">Translate to English</string>
+    <string name="action_translating">Translating…</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_voice">Speak</string>
+    <string name="action_photo">Photo</string>
+    <string name="action_camera">Camera</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_listen">Listen</string>
+    <string name="action_stop_listening">Stop</string>
+    <string name="action_save">Save phrase</string>
+    <string name="action_saved">Saved</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="target_card_title">English</string>
+    <string name="detected_prefix">Detected:</string>
+    <string name="section_pronunciation">Pronunciation</string>
+    <string name="section_alternative">Alternative Phrasing</string>
+    <string name="section_nuance">Context &amp; Nuance</string>
+    <string name="section_extracted_text">Text Read from Image</string>
+    <string name="quick_try_title">Try a phrase</string>
+
+    <string name="history_title">Phrasebook &amp; History</string>
+    <string name="history_search_hint">Search translations or languages…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_saved">Saved</string>
+    <string name="action_clear_unsaved">Clear unsaved</string>
+    <string name="empty_history_title">No translations yet</string>
+    <string name="empty_history_subtitle">Translations into English appear here automatically so you can revisit or bookmark them.</string>
+    <string name="empty_saved_title">No saved phrases yet</string>
+    <string name="empty_saved_subtitle">Tap the bookmark icon on any English translation to keep it handy offline.</string>
+
+    <string name="msg_copied">English translation copied</string>
+    <string name="msg_clipboard_empty">Clipboard is empty</string>
+    <string name="msg_voice_unavailable">Speech recognition is not available on this device</string>
+    <string name="msg_tts_unavailable">English voice playback is not available</string>
+    <string name="msg_image_failed">Could not load the selected image</string>
+    <string name="msg_enter_text">Enter some text or pick an image to translate</string>
+    <string name="voice_prompt">Speak in any language to translate into English</string>
+
+    <string name="cd_voice_input">Voice input in any language</string>
+    <string name="cd_photo_picker">Translate text from a photo</string>
+    <string name="cd_camera_capture">Capture a photo to translate</string>
+    <string name="cd_clear_input">Clear input text</string>
+    <string name="cd_paste_input">Paste from clipboard</string>
+    <string name="cd_speak_english">Read English translation aloud</string>
+    <string name="cd_copy_english">Copy English translation</string>
+    <string name="cd_share_english">Share English translation</string>
+    <string name="cd_bookmark_translation">Bookmark translation</string>
+    <string name="cd_selected_image">Selected image for translation</string>
+    <string name="cd_remove_image">Remove selected image</string>
+    <string name="cd_delete_history">Delete translation from history</string>
+
+    <string name="auth_headline">Translate any language into clear English.</string>
+    <string name="auth_subtitle">Sign in with Google to sync your translations and saved phrasebook across devices.</string>
+    <string name="auth_feature_detect">Instant auto-detection for 100+ languages &amp; scripts</string>
+    <string name="auth_feature_multimodal">Translate typed text, voice speech, and camera photos</string>
+    <string name="auth_feature_sync">Cloud-synced phrasebook backed up to your Google account</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="cd_account_menu">Account and sign out</string>
+    <string name="cd_toggle_theme">Switch between light and dark theme</string>
+    <string name="msg_sync_error">Saved locally only — could not sync to cloud right now</string>
+</resources>
