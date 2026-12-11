@@ -25,10 +25,12 @@ jobs:
       - name: Accept Android SDK licenses
         run: |
           SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          SDKMANAGER="$(find "$SDK_DIR" -maxdepth 4 -type f -name sdkmanager | head -n 1)"
-          if [ -n "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
-          fi
+          for candidate in "$SDK_DIR"/cmdline-tools/*/bin/sdkmanager "$SDK_DIR"/tools/bin/sdkmanager; do
+            if [ -x "$candidate" ]; then
+              yes | "$candidate" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+              break
+            fi
+          done
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -37,9 +39,13 @@ jobs:
 
       - name: Restore debug keystore and build Debug APK
         run: |
-          SETTINGS_FILE="$(find . -maxdepth 3 \( -name 'settings.gradle.kts' -o -name 'settings.gradle' \) | head -n 1)"
-          if [ -n "$SETTINGS_FILE" ]; then
-            cd "$(dirname "$SETTINGS_FILE")"
+          if [ ! -f settings.gradle.kts ] && [ ! -f settings.gradle ]; then
+            for candidate in ./*/settings.gradle.kts ./*/settings.gradle ./*/*/settings.gradle.kts ./*/*/settings.gradle; do
+              if [ -f "$candidate" ]; then
+                cd "$(dirname "$candidate")"
+                break
+              fi
+            done
           fi
 
           if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
